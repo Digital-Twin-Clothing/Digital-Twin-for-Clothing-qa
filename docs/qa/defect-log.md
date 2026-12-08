@@ -1,37 +1,38 @@
 # Defect log
 
-Build: dev `main` at `6a1d38d`. Version 0.3, 7 Dec 2026 (issue numbers added).
+Found in: dev `main` at `6a1d38d`. Version 1.0, 8 Dec 2026 (final outcomes after the re-test on QA `main` `7f0a41a` = dev `571bc34`).
 
 DEF-01 to DEF-13 were found by **static review** (reading the code and documents)
 before test execution. DEF-14 to DEF-16 were found during execution.
 
-Status values:
+Outcome values (8 Dec): **Verified fixed** (re-tested or reviewed on the fixed build; issue closed with a comment), **Partly fixed, rest deferred**, **Not fixed, deferred** (issue kept open with the `deferred` label; deferral agreed through the approval of the QA results pull request).
+
+Status values when found:
 - **Confirmed (test):** a test case reproduced it.
 - **Confirmed (code):** it is visible directly in the code or documents.
 - **Suspected:** not yet reproduced.
 
 All 16 were filed as issues on the dev repository on 7 Dec 2026, labelled `qa` and by severity. The **Issue** column links each one. Each defect is closed on its issue, with a comment, only after QA has re-tested it.
 
-| ID | Issue | Title | Severity | Type | Status | Confirmed by |
-|---|---|---|---|---|---|---|
-| DEF-01 | [dev#39](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/39) | Deleting an account leaves the user's body measurements behind | High | Privacy | **Confirmed (test)** | QA-PRV-03 |
-| DEF-02 | [dev#40](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/40) | The avatar worker keeps photos of failed builds, and account deletion never reaches the worker | Medium | Privacy | Suspected | QA-ML-02 plus inspection |
-| DEF-03 | [dev#41](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/41) | The avatar worker logs body-shape values and contains one person's hard-coded measurements | Medium | Privacy | Confirmed (code) | Code review |
-| DEF-04 | [dev#42](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/42) | Every avatar build request uses a new idempotency key, so retries can start duplicate GPU jobs | Medium | Reliability, cost | Suspected | Integration test with ML1 |
-| DEF-05 | [dev#43](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/43) | The reported 95% test coverage leaves out security-critical files | Low | Test process | Confirmed (code) | Code review |
-| DEF-06 | [dev#44](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/44) | README describes infrastructure that is not on `main` | Low | Documentation | Confirmed (code) | Code review |
-| DEF-07 | [dev#45](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/45) | README says Node 20.9; the project requires Node 22 | Low | Documentation | Confirmed (code) | Code review |
-| DEF-08 | [dev#46](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/46) | README links a missing image and describes a banner that is hidden | Low | Documentation | Confirmed (code) | Code review |
-| DEF-09 | [dev#47](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/47) | Sign-up reveals whether an email already has an account | Low | Security | **Confirmed (test)** | QA-ACC-06 |
-| DEF-10 | [dev#48](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/48) | Unused code paths and an unused, billed data VM | Low | Maintainability, cost | Confirmed (code) | Code review |
-| DEF-11 | [dev#49](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/49) | Fit verification script is not run by the pipeline | Low | Test process | Confirmed (code) | Code review |
-| DEF-12 | [dev#50](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/50) | Worker settings that are documented or set but ignored | Low | Configuration | Confirmed (code) | Code review |
-| DEF-13 | [dev#51](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/51) | Greeting text has a double space | Low | Cosmetic | Confirmed (code) | Code review |
-| DEF-14 | [dev#52](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/52) | After sign-in, the user is not returned to the page they asked for | Low | Usability | **Confirmed (test)** | QA-SEC-01 |
-| DEF-15 | [dev#53](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/53) | Users are told to add their measurements, but the form to do so is hidden | Medium | Functional | **Confirmed (test)** | QA-SHP-03, QA-SHP-04 |
-| DEF-16 | [dev#54](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/54) | Production build warns that the whole project is packed into the server | Low | Build | **Confirmed (test)** | Build log |
-
-**Progress:** DEF-01 was sent to the developers for a fix on 7 Dec 2026. It will be re-tested with QA-PRV-03 after the fix is promoted to QA.
+| ID | Issue | Title | Severity | Type | Found (status) | Confirmed by | Outcome (8 Dec) | Re-test evidence |
+|---|---|---|---|---|---|---|---|---|
+| DEF-01 | [dev#39](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/39) | Deleting an account leaves the user's body measurements behind | High | Privacy | **Confirmed (test)** | QA-PRV-03 | **Verified fixed** | QA-PRV-03 Pass (Run 3) |
+| DEF-02 | [dev#40](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/40) | The avatar worker keeps photos of failed builds, and account deletion never reaches the worker | Medium | Privacy | Suspected | QA-ML-02 plus inspection | **Partly fixed, rest deferred** | Code review: photos are now deleted after failed builds too; `body.glb`/`body.json` still kept, and account deletion still does not reach the worker |
+| DEF-03 | [dev#41](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/41) | The avatar worker logs body-shape values and contains one person's hard-coded measurements | Medium | Privacy | Confirmed (code) | Code review | **Not fixed, deferred** | Code review: `ml1/fuse_views.py` still has the hard-coded values and prints `Beta_list` |
+| DEF-04 | [dev#42](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/42) | Every avatar build request uses a new idempotency key, so retries can start duplicate GPU jobs | Medium | Reliability, cost | Suspected | Integration test with ML1 | **Verified fixed** | Code review and new unit test `test_idempotency_key.py` (pass); key now derived from the avatar and photos |
+| DEF-05 | [dev#43](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/43) | The reported 95% test coverage leaves out security-critical files | Low | Test process | Confirmed (code) | Code review | **Verified fixed** | Coverage list now includes the security files; 90.37% lines (Run 3) |
+| DEF-06 | [dev#44](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/44) | README describes infrastructure that is not on `main` | Low | Documentation | Confirmed (code) | Code review | **Verified fixed** | README review (Run 3) |
+| DEF-07 | [dev#45](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/45) | README says Node 20.9; the project requires Node 22 | Low | Documentation | Confirmed (code) | Code review | **Verified fixed** | README now says Node 22 |
+| DEF-08 | [dev#46](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/46) | README links a missing image and describes a banner that is hidden | Low | Documentation | Confirmed (code) | Code review | **Verified fixed** | README review: missing image removed, banner text corrected |
+| DEF-09 | [dev#47](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/47) | Sign-up reveals whether an email already has an account | Low | Security | **Confirmed (test)** | QA-ACC-06 | **Verified fixed** | QA-ACC-06 Pass (Run 3) |
+| DEF-10 | [dev#48](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/48) | Unused code paths and an unused, billed data VM | Low | Maintainability, cost | Confirmed (code) | Code review | **Partly fixed, rest deferred** | Unused routes and `twin-worker.ts` removed; the data VM is infrastructure, not visible in code: shutdown not confirmed |
+| DEF-11 | [dev#49](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/49) | Fit verification script is not run by the pipeline | Low | Test process | Confirmed (code) | Code review | **Verified fixed** | `app.yml` runs `run_verification.py`; QA ran it: PASS |
+| DEF-12 | [dev#50](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/50) | Worker settings that are documented or set but ignored | Low | Configuration | Confirmed (code) | Code review | **Verified fixed** | Code review: `ML1_WARM_MODELS` is read; `ML1_NUM_WORKERS` removed |
+| DEF-13 | [dev#51](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/51) | Greeting text has a double space | Low | Cosmetic | Confirmed (code) | Code review | **Verified fixed** | `GREETING = "Hello again, World"` |
+| DEF-14 | [dev#52](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/52) | After sign-in, the user is not returned to the page they asked for | Low | Usability | **Confirmed (test)** | QA-SEC-01 | **Verified fixed** | QA-SEC-01 Pass (Run 3) |
+| DEF-15 | [dev#53](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/53) | Users are told to add their measurements, but the form to do so is hidden | Medium | Functional | **Confirmed (test)** | QA-SHP-03, QA-SHP-04 | **Verified fixed** | QA-PRF-01 and QA-PRF-03 Pass, through the form (Run 3) |
+| DEF-16 | [dev#54](https://github.com/Digital-Twin-Clothing/digital-twin-for-clothing-dev/issues/54) | Production build warns that the whole project is packed into the server | Low | Build | **Confirmed (test)** | Build log | **Verified fixed** | Production build: 0 warnings (Run 3) |
+**Progress:** DEF-01 was sent to the developers for a fix on 7 Dec 2026. The developers merged fixes in dev commits `8110afc` and `b8c907e` (7 Dec) and dev PR #56 (8 Dec). QA promoted dev `571bc34` to QA on 8 Dec (QA PR #5) and re-tested it (Run 3). Result: 13 verified fixed, 2 partly fixed, 1 not fixed; no High or Critical defect is open.
 
 One more risk is not a defect, but is recorded for the team:
 - **R-01:** The shop loads product data and photos live from a real brand's online store (`aimeleondore.com`, `src/lib/shop.ts`). The shop breaks if that store changes or blocks requests. Using a real brand's products and photos may also need permission before any public or production release.

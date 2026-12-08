@@ -11,7 +11,7 @@ once it is ready for testing. QA tests that exact code and decides whether it ca
 |---|---|
 | Promoted from | dev `main`, commit `571bc34` (8 Dec 2026), which contains the fixes for the QA defects |
 | How | Pull request into this repository's `main` |
-| QA status | `6a1d38d` tested 3 and 7 Dec 2026. `571bc34`: automated checks passed on 8 Dec; system re-tests in progress. See the [test summary report](docs/qa/test-summary-report.md). |
+| QA status | Tested 3 to 8 Dec 2026. **Go with conditions** for prod: 47 of 51 cases pass, 4 Partial, 0 fail; DEF-01 (High) verified fixed; 3 defects deferred. See the [test summary report](docs/qa/test-summary-report.md). |
 | QA documents | [`docs/qa/`](docs/qa/README.md): test plan, traceability matrix, test cases, execution log, defect log, summary report |
 
 ## How code is promoted to QA

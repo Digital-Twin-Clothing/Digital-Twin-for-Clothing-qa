@@ -1,6 +1,6 @@
 # System test cases
 
-Build: dev `main` at `6a1d38d`. Version 0.3, 7 Dec 2026. Executed 3 Dec 2026 (Run 1) and 7 Dec 2026 (Run 2, GPU worker: QA-ML-01 to 05); full results in [test-execution-log.md](test-execution-log.md).
+Build: dev `main` at `6a1d38d`. Version 1.0, 8 Dec 2026. Executed 3 Dec 2026 (Run 1, dev `6a1d38d`), 7 Dec 2026 (Run 2, GPU worker: QA-ML-01 to 05) and 8 Dec 2026 (Run 3, QA `main` `7f0a41a` = dev `571bc34`, with the defect fixes). The Result column shows the latest result; full results in [test-execution-log.md](test-execution-log.md).
 Environment: local QA environment (see [test-plan.md](test-plan.md), section 7).
 The web app runs at `http://localhost:3000`.
 
@@ -10,6 +10,10 @@ The web app runs at `http://localhost:3000`.
 - **QA-PRF-01 to 03:** the measurements form is hidden in this build (`src/app/profile/page.tsx:80`). PRF-01 and PRF-02 were run against `PUT /api/measurements` instead of the form; PRF-03 is not applicable.
 - **QA-TRY-01 to 04:** the browser try-on pages need a body built by the GPU worker; preset avatars cannot be chosen in the browser. The try-on engine was tested through the app's `/api/tryon/fit` proxy with the three preset avatars. The browser view is to be re-tested with the GPU worker.
 - **QA-AV-05:** the actual message is "Please upload a JPG, PNG or WebP image".
+
+**Notes from execution (8 Dec, Run 3):**
+- **QA-PRF-01 to 03:** the measurements form is back on `/profile` (fix for DEF-15), so all three were run through the form; PRF-03 is now applicable.
+- **QA-CRT-02:** Checkout changed in dev PR #57: it is now a link that opens the shop selling the item, in a new tab. Expected result extended below.
 
 **To record a result:** fill in *Actual*, *Result* (Pass / Fail / Blocked / Not run),
 *Date* and *Tester*. On a failure, add the defect ID (`DEF-nn`) and save a screenshot
@@ -39,7 +43,7 @@ await fetch("/api/avatar-photos/front").then(r => r.status)
 | QA-ACC-08 | Sign in with correct details, then sign out | F-02 | H | Pass |
 | QA-ACC-09 | Wrong password and unknown email give the same message | F-02 | H | Pass |
 | QA-ACC-10 | Email is matched regardless of letter case and spaces | F-02 | M | Pass |
-| QA-SEC-01 | Protected pages redirect to sign-in when signed out | F-04 | H | Fail |
+| QA-SEC-01 | Protected pages redirect to sign-in when signed out | F-04 | H | Pass (Run 3; failed in Run 1, DEF-14) |
 | QA-SEC-02 | Signed-in users are sent away from /login and /signup | F-04 | L | Pass |
 | QA-SEC-03 | Personal APIs refuse signed-out requests | F-17 | H | Pass |
 | QA-SEC-04 | One user cannot see another user's avatar | F-17 | H | Pass |
@@ -63,7 +67,7 @@ await fetch("/api/avatar-photos/front").then(r => r.status)
 | QA-ML-05 | Build time on the test GPU | F-07 | L | Pass |
 | QA-PRF-01 | Save body measurements | F-09 | H | Pass |
 | QA-PRF-02 | Measurement boundaries | F-09 | M | Pass |
-| QA-PRF-03 | Unlikely measurements show a warning | F-09 | L | Not applicable |
+| QA-PRF-03 | Unlikely measurements show a warning | F-09 | L | Pass (Run 3; not applicable in Run 1) |
 | QA-SHP-01 | Shop list loads with products | F-10 | H | Pass |
 | QA-SHP-02 | Product page shows details and sizes | F-10 | H | Pass |
 | QA-SHP-03 | Size recommendation from saved measurements | F-11 | H | Pass |
@@ -76,7 +80,7 @@ await fetch("/api/avatar-photos/front").then(r => r.status)
 | QA-CRT-02 | Bag subtotal and persistence after refresh | F-14 | L | Pass |
 | QA-PRV-01 | Delete photos and 3D avatar | F-15 | H | Pass |
 | QA-PRV-02 | Delete account: user can no longer sign in | F-16 | H | Pass |
-| QA-PRV-03 | Delete account: no personal data is left behind | F-16 | H | Fail |
+| QA-PRV-03 | Delete account: no personal data is left behind | F-16 | H | Pass (Run 3; failed in Run 1, DEF-01) |
 
 **Total:** 51 test cases (32 High, 14 Medium, 5 Low).
 
@@ -455,7 +459,7 @@ each run.
 ### QA-CRT-02: Bag subtotal and persistence after refresh
 - **Priority:** L.
 - **Steps:** Add three items, check the subtotal, then refresh the page.
-- **Expected:** The subtotal is correct to the cent, and the bag is unchanged after the refresh.
+- **Expected:** The subtotal is correct to the cent, and the bag is unchanged after the refresh. From 8 Dec (dev PR #57): **Checkout** is a link to the selling shop's product page (`https://`), opening in a new tab (`noopener`); this app charges nothing.
 
 ## Data deletion (F-15, F-16)
 
