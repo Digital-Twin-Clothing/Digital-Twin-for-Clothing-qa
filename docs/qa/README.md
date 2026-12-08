@@ -5,21 +5,21 @@ the structure in ISO/IEC/IEEE 29119-3 (Test Documentation).
 
 | Document | Purpose | Status |
 |---|---|---|
-| [test-plan.md](test-plan.md) | Scope, approach, environment, entry and exit criteria, risks | Draft 0.1 |
-| [traceability-matrix.md](traceability-matrix.md) | Every feature, mapped to the dev team's requirement and test IDs and to the QA system tests, with results | 0.3 |
-| [test-cases.md](test-cases.md) | System test cases (`QA-` IDs) with steps, expected results and results | 0.3 |
-| [test-execution-log.md](test-execution-log.md) | Result and actual outcome of every test case and automated check (Run 1 on 3 Dec, Run 2 on 7 Dec: GPU worker) | 0.3 |
-| [defect-log.md](defect-log.md) | Defects found, with links to their issues on the dev repository (#39 to #54) | 0.3 |
-| [test-summary-report.md](test-summary-report.md) | Results and the go/no-go recommendation for production | 0.2 interim |
+| [test-plan.md](test-plan.md) | Scope, approach, environment, entry and exit criteria, risks | 1.0 (as executed) |
+| [traceability-matrix.md](traceability-matrix.md) | Every feature, mapped to the dev team's requirement and test IDs and to the QA system tests, with results | 1.0 |
+| [test-cases.md](test-cases.md) | System test cases (`QA-` IDs) with steps, expected results and results | 1.0 |
+| [test-execution-log.md](test-execution-log.md) | Result and actual outcome of every test case and automated check (Run 1 on 3 Dec, Run 2 on 7 Dec: GPU worker, Run 3 on 8 Dec: fixed build) | 1.0 |
+| [defect-log.md](defect-log.md) | Defects found, with links to their issues on the dev repository (#39 to #54), with final outcomes | 1.0 |
+| [test-summary-report.md](test-summary-report.md) | Results and the go/no-go recommendation for production | 1.0 final: **Go with conditions** |
 | `evidence/` | Screenshots, tool logs, `results.json`, and the browser scripts used | |
 
 ## Build under test
 
 | Item | Value |
 |---|---|
-| Source | `Digital-Twin-Clothing/Digital-Twin-for-Clothing-dev`, branch `main` |
-| Commit | `6a1d38d` (merge of dev PR 37, 3 Dec 2026) |
-| Promoted to QA by | Pull request into this repository's `main` (planned for 8 Dec, after the DEF-01 fix). These documents were added on 7 Dec, ahead of the code. |
+| Released build | QA `main` at `7f0a41a`: app code identical to dev `main` `571bc34` (8 Dec 2026) |
+| Promoted to QA by | QA PR #5, QA checks green, approved by the team lead |
+| Earlier build tested | dev `main` at `6a1d38d` (Runs 1 and 2) |
 
 ## ID scheme
 
